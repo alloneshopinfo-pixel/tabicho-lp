@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特定商取引法に基づく表記｜旅帳（TABICHO）</title>
+<meta name="description" content="旅帳（TABICHO）の特定商取引法に基づく表記。販売事業者、販売価格、お支払い方法、提供時期、解約について。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2A47;--blue:#1F6FB8;--sky:#2E9BE6;--sky-pale:#8FD0F7;--sky-soft:#eef6fc;--champ:#e3c79b;--champ-soft:#f8eedd;--gold:#8a6a2e;--ink:#1d2b3a;--line:#dde5ee;--muted:#6b7a8c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:10px;scroll-behavior:smooth;scroll-padding-top:9rem}
+@media(max-width:1160px){html{font-size:.862vw}}
+@media(max-width:768px){html{font-size:2.56vw}}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#f3f7f9;line-height:1.9;font-size:1.6rem;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.content{width:min(112rem,calc(100% - 4rem));margin:0 auto}
+/* ヘッダー */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:.1rem solid var(--line)}
+.nav .content{height:7.6rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.logo-wrap svg{display:block;width:16rem;height:auto}
+.nav-r{display:flex;align-items:center;gap:2.4rem}
+.back{font-size:1.4rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.6rem}
+.back::before{content:"";width:.7rem;height:.7rem;border-left:.2rem solid currentColor;border-bottom:.2rem solid currentColor;transform:rotate(45deg)}
+.back:hover{color:var(--sky)}
+.pill{display:inline-flex;align-items:center;justify-content:space-between;gap:1.4rem;height:4.6rem;padding:0 .8rem 0 2rem;border-radius:10rem;font-weight:900;font-size:1.4rem;transition:transform .25s,box-shadow .25s}
+.pill.entry{background:var(--champ);color:var(--navy)}
+.pill:hover{transform:translateY(-.2rem);box-shadow:0 1rem 2rem -1rem rgba(14,42,71,.5)}
+.pill .ar{width:2.8rem;height:2.8rem;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pill .ar svg{width:1.2rem;height:1.2rem;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 見出し帯 */
+.hero{background:linear-gradient(120deg,var(--navy),#174a7c 60%,var(--blue));color:#fff;padding:6.4rem 0 7.2rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-8rem;top:-10rem;width:36rem;height:36rem;border-radius:50%;border:.2rem dashed rgba(143,208,247,.35);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .en{font-size:1.3rem;font-weight:700;letter-spacing:.24em;color:var(--sky-pale)}
+.hero h1{margin-top:.8rem;font-size:3.8rem;font-weight:900;line-height:1.4}
+.hero p{margin-top:1.4rem;font-size:1.5rem;color:#d6e4f2}
+.crumb{margin-top:2.4rem;font-size:1.25rem;color:#b9cde2}
+.crumb a{text-decoration:underline;text-underline-offset:.3rem}
+.rise{opacity:0;transform:translateY(2rem);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.22s}.rise.d3{animation-delay:.34s}
+@keyframes rise{to{opacity:1;transform:none}}
+/* 本文 */
+.doc{margin:-3.6rem auto 8rem;position:relative;z-index:2;max-width:92rem;background:#fff;border-radius:2.4rem;padding:5.6rem 6.4rem;box-shadow:0 2rem 4rem -2.6rem rgba(14,42,71,.3)}
+.draft{background:#fff7e6;border:.15rem dashed #e0b25a;border-radius:1.2rem;padding:1.4rem 1.8rem;font-size:1.35rem;color:#7a5413;margin-bottom:3.2rem}
+.draft b{font-weight:900}
+.tbd{background:#fff1cc;color:#8a5a00;font-weight:700;border-radius:.4rem;padding:0 .5rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.intro{font-size:1.6rem}
+.toc{margin:3.2rem 0 1rem;background:var(--sky-soft);border-radius:1.6rem;padding:2.4rem 2.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem 3.2rem;counter-reset:t}
+.toc li{counter-increment:t;font-size:1.45rem;font-weight:700}
+.toc a{display:flex;gap:1rem;color:var(--navy);transition:color .2s}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--sky);font-weight:900;min-width:2.4rem}
+.toc a:hover{color:var(--sky)}
+.art{margin-top:4.8rem;opacity:0;transform:translateY(2.4rem);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.art.is-visible{opacity:1;transform:none}
+.art h2{display:flex;align-items:center;gap:1.4rem;font-size:2.1rem;font-weight:900;color:var(--navy);line-height:1.5;padding-bottom:1.2rem;border-bottom:.2rem solid var(--line);position:relative}
+.art h2::after{content:"";position:absolute;left:0;bottom:-.2rem;height:.2rem;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .9s .2s cubic-bezier(.2,.7,.2,1)}
+.art.is-visible h2::after{width:12rem}
+.art h2 .no{flex:none;font-size:1.25rem;color:#fff;background:linear-gradient(135deg,var(--sky),var(--blue));border-radius:10rem;padding:.2rem 1.1rem;letter-spacing:.04em}
+.art p,.art li{font-size:1.55rem;margin-top:1.4rem}
+.art ul.dot li,.art ol.num li{position:relative;padding-left:2rem;margin-top:.8rem}
+.art ul.dot li::before{content:"";position:absolute;left:.3rem;top:1.15rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--sky)}
+.art ol.num{counter-reset:n}
+.art ol.num li{counter-increment:n;padding-left:2.8rem}
+.art ol.num li::before{content:counter(n)".";position:absolute;left:0;font-weight:900;color:var(--blue)}
+.art h3{margin-top:2.4rem;font-size:1.65rem;font-weight:900;color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:1.45rem}
+.tbl th,.tbl td{border:.1rem solid var(--line);padding:1.2rem 1.4rem;text-align:left;vertical-align:top;line-height:1.75}
+.tbl thead th{background:var(--navy);color:#fff;font-weight:700}
+.tbl tbody th{background:#f6f9fc;font-weight:700;color:var(--navy);width:28%}
+.dl{margin-top:.8rem}
+.dl .row{display:grid;grid-template-columns:24rem 1fr;border-bottom:.1rem solid var(--line);opacity:0;transform:translateY(1.6rem);transition:opacity .6s,transform .6s}
+.dl .row.is-visible{opacity:1;transform:none}
+.dl dt{padding:2.2rem 1.6rem 2.2rem 0;font-weight:900;color:var(--navy);font-size:1.55rem;display:flex;gap:1rem}
+.dl dt::before{content:"";flex:none;width:.4rem;height:2.2rem;margin-top:.4rem;border-radius:.4rem;background:linear-gradient(var(--sky),var(--blue))}
+.dl dd{padding:2.2rem 0;font-size:1.55rem}
+.dl dd small{display:block;font-size:1.3rem;color:var(--muted);margin-top:.4rem}
+.dl dd a,.art a{color:var(--blue);text-decoration:underline;text-underline-offset:.3rem}
+.sign{margin-top:5.6rem;text-align:right;font-size:1.45rem;color:var(--muted);line-height:2}
+.sign b{color:var(--ink);font-weight:700}
+/* フッター */
+.foot{background:var(--navy);color:#c8d3e1;padding:5.6rem 0 3.2rem;text-align:center}
+.foot-logo{display:inline-block;background:#fff;border-radius:1.2rem;padding:1.2rem 2rem}
+.foot-logo svg{display:block;width:17rem;height:auto}
+.foot-nav{margin-top:3.2rem;display:flex;justify-content:center;flex-wrap:wrap;gap:1rem 3.2rem}
+.foot-nav a{color:#fff;font-size:1.45rem;font-weight:700;transition:color .2s}
+.foot-nav a:hover{color:var(--champ)}
+.foot-sub{margin-top:2.4rem;padding-top:2.4rem;border-top:.1rem solid rgba(255,255,255,.14);display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem 2.8rem;font-size:1.3rem}
+.foot-sub a{color:#c8d3e1;text-decoration:underline;text-underline-offset:.3rem}
+.foot-sub a[aria-current]{color:var(--champ)}
+.copy{margin-top:2.4rem;font-size:1.2rem;color:#8fa1b6;letter-spacing:.08em}
+@media (max-width:768px){
+  .nav .content{height:6.4rem}
+  .logo-wrap svg{width:13rem}
+  .nav-r .pill{display:none}
+  .back{font-size:1.35rem}
+  .hero{padding:4.4rem 0 6.4rem}
+  .hero h1{font-size:2.7rem}
+  .hero::after{width:22rem;height:22rem;right:-8rem;top:-8rem}
+  .doc{margin:-3.2rem 1.6rem 5rem;padding:3.2rem 2rem;border-radius:1.8rem}
+  .toc{grid-template-columns:1fr;padding:2rem}
+  .art{margin-top:4rem}
+  .art h2{font-size:1.85rem;align-items:flex-start}
+  .art h2 .no{margin-top:.3rem}
+  .tbl{display:block;overflow-x:auto;font-size:1.35rem}
+  .tbl thead th{white-space:nowrap}
+  .dl .row{grid-template-columns:1fr}
+  .dl dt{padding:2rem 0 .4rem}
+  .dl dd{padding:0 0 2rem 1.4rem}
+  .sign{text-align:left}
+  .foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1rem;text-align:left;max-width:30rem;margin-inline:auto}
+  .foot-sub{flex-direction:column;gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise,.art,.dl .row{opacity:1;transform:none;animation:none;transition:none}
+  .hero::after{animation:none}
+  .art h2::after{width:12rem;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="content">
+    <a class="logo-wrap" href="./" aria-label="旅帳（TABICHO）トップへ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="103 35 434 163" role="img" aria-label="TABICHO"><title>TABICHO</title><path d="M174.88,105.04L174.88,150.00L161.20,150.00L161.20,105.04L145.20,105.04L145.20,93.36L190.88,93.36L190.88,105.04ZM232.72,150.00L228.32,138.88L206.40,138.88L202.24,150.00L187.36,150.00L211.12,93.36L224.40,93.36L247.92,150.00ZM217.52,108.48L210.32,127.92L224.56,127.92ZM298.80,133.52Q298.80,138.16 296.96,141.32Q295.12,144.48 292.08,146.40Q289.04,148.32 285.16,149.16Q281.28,150.00 277.20,150.00L254.64,150.00L254.64,93.36L277.20,93.36Q280.48,93.36 283.92,94.04Q287.36,94.72 290.16,96.36Q292.96,98.00 294.72,100.80Q296.48,103.60 296.48,107.92Q296.48,112.64 293.92,115.72Q291.36,118.80 287.20,120.16L287.20,120.32Q289.60,120.72 291.72,121.80Q293.84,122.88 295.40,124.56Q296.96,126.24 297.88,128.48Q298.80,130.72 298.80,133.52ZM283.28,109.76Q283.28,106.88 281.08,105.56Q278.88,104.24 274.56,104.24L267.84,104.24L267.84,115.92L275.20,115.92Q279.04,115.92 281.16,114.36Q283.28,112.80 283.28,109.76ZM285.12,132.24Q285.12,128.72 282.48,127.36Q279.84,126.00 275.44,126.00L267.84,126.00L267.84,138.96L275.52,138.96Q277.12,138.96 278.84,138.68Q280.56,138.40 281.96,137.68Q283.36,136.96 284.24,135.64Q285.12,134.32 285.12,132.24Z" fill="#0E2A47"/><rect x="312" y="93.4" width="15" height="56.6" rx="2" fill="#0E2A47"/><path d="M319.5,93 C311.0,82 306.0,77 306.0,69 A13.5,13.5 0 1 1 333.0,69 C333.0,77 328.0,82 319.5,93 Z" fill="#2E9BE6"/><circle cx="319.5" cy="69" r="5" fill="#FFFFFF"/><path d="M393.68,142.16Q389.92,146.48 384.40,149.00Q378.88,151.52 371.68,151.52Q365.12,151.52 359.56,149.36Q354.00,147.20 349.92,143.24Q345.84,139.28 343.52,133.76Q341.20,128.24 341.20,121.60Q341.20,114.80 343.56,109.28Q345.92,103.76 350.08,99.88Q354.24,96.00 359.84,93.92Q365.44,91.84 371.92,91.84Q377.92,91.84 383.72,93.96Q389.52,96.08 393.12,100.16L383.84,109.44Q381.92,106.80 378.80,105.52Q375.68,104.24 372.40,104.24Q368.80,104.24 365.80,105.56Q362.80,106.88 360.64,109.20Q358.48,111.52 357.28,114.68Q356.08,117.84 356.08,121.60Q356.08,125.44 357.28,128.64Q358.48,131.84 360.60,134.12Q362.72,136.40 365.68,137.68Q368.64,138.96 372.16,138.96Q376.24,138.96 379.28,137.36Q382.32,135.76 384.16,133.20ZM437.28,150.00L437.28,126.32L415.20,126.32L415.20,150.00L401.52,150.00L401.52,93.36L415.20,93.36L415.20,114.80L437.28,114.80L437.28,93.36L450.96,93.36L450.96,150.00ZM523.68,121.44Q523.68,128.16 521.36,133.72Q519.04,139.28 514.92,143.24Q510.80,147.20 505.12,149.36Q499.44,151.52 492.80,151.52Q486.16,151.52 480.52,149.36Q474.88,147.20 470.76,143.24Q466.64,139.28 464.32,133.72Q462.00,128.16 462.00,121.44Q462.00,114.64 464.32,109.16Q466.64,103.68 470.76,99.84Q474.88,96.00 480.52,93.92Q486.16,91.84 492.80,91.84Q499.44,91.84 505.12,93.92Q510.80,96.00 514.92,99.84Q519.04,103.68 521.36,109.16Q523.68,114.64 523.68,121.44ZM509.04,121.44Q509.04,117.76 507.84,114.56Q506.64,111.36 504.52,109.08Q502.40,106.80 499.40,105.48Q496.40,104.16 492.80,104.16Q489.20,104.16 486.24,105.48Q483.28,106.80 481.12,109.08Q478.96,111.36 477.80,114.56Q476.64,117.76 476.64,121.44Q476.64,125.28 477.84,128.52Q479.04,131.76 481.16,134.08Q483.28,136.40 486.24,137.72Q489.20,139.04 492.80,139.04Q496.40,139.04 499.36,137.72Q502.32,136.40 504.48,134.08Q506.64,131.76 507.84,128.52Q509.04,125.28 509.04,121.44Z" fill="#0E2A47"/><line x1="141" y1="178" x2="499" y2="178" stroke="#2E9BE6" stroke-width="3" stroke-dasharray="10 8.316" stroke-linecap="round"/><circle cx="128" cy="178" r="5" fill="#2E9BE6"/><circle cx="512" cy="178" r="5" fill="#2E9BE6"/></svg></a>
+    <div class="nav-r">
+      <a class="back" href="./">旅帳のトップへ</a>
+      <a class="pill entry" href="./#form">導入相談・お申込み<span class="ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="content">
+    <p class="en rise">LEGAL NOTICE</p>
+    <h1 class="rise d1">特定商取引法に基づく表記</h1>
+    <p class="rise d2">旅帳（TABICHO）の販売条件について</p>
+    <p class="crumb rise d3"><a href="./">旅帳 トップ</a> ／ 特定商取引法に基づく表記</p>
+  </div>
+</section>
+
+<main class="doc">
+<p class="intro">出張旅費の管理サービス「旅帳（TABICHO）」の販売について、特定商取引に関する法律にもとづいて表示します。</p>
+<dl class="dl">
+  <div class="row"><dt>販売事業者</dt><dd>発幸財グループ合同会社</dd></div>
+  <div class="row"><dt>運営統括責任者</dt><dd>中本 東一</dd></div>
+  <div class="row"><dt>所在地</dt><dd>〒160-0022<br>東京都新宿区新宿1-36-2 新宿第七葉山ビル3F</dd></div>
+  <div class="row"><dt>電話番号</dt><dd>ご請求があれば、遅滞なく開示します。下記のメールアドレスまでご連絡ください。</dd></div>
+  <div class="row"><dt>メールアドレス</dt><dd><a href="mailto:info@hatsukouzaigroup.co.jp">info@hatsukouzaigroup.co.jp</a></dd></div>
+  <div class="row"><dt>受付時間</dt><dd>平日 10:00〜18:00（土日祝・年末年始を除く）<small>お問い合わせフォームとメールは24時間受け付けています。</small></dd></div>
+  <div class="row"><dt>販売価格</dt><dd>ご利用の人数や内容に合わせて、お問い合わせのときにお見積もりします。<small>お見積もりの金額には、消費税の扱いを明記します。</small></dd></div>
+  <div class="row"><dt>商品代金以外に必要な料金</dt><dd>サポートやオプションの追加料金はありません。<small>銀行振込の振込手数料と、インターネットにつなぐための通信料は、お客様のご負担となります。</small></dd></div>
+  <div class="row"><dt>お支払い方法</dt><dd>銀行振込（請求書払い）、クレジットカード</dd></div>
+  <div class="row"><dt>お支払いの時期</dt><dd>前払いです。ご利用期間が始まる前に、その期間の料金をお支払いください。<small>銀行振込は請求書に記載の期限までにお振り込みください。クレジットカードは、ご利用のカード会社の規定にもとづいて引き落とされます。</small></dd></div>
+  <div class="row"><dt>サービスの提供時期</dt><dd>お申込みのあと、当社が貴社の会社を登録し、管理者のIDをお渡しした時点からご利用いただけます。</dd></div>
+  <div class="row"><dt>無料お試し</dt><dd>無料でお試しいただけます。期間と条件は、お問い合わせのときにご案内します。<small>お試しの期間が終わると、解約のご連絡がない場合は、有料のご契約に切り替わります。有料のご契約にしない場合は、お試しの終了日までにメールでご連絡ください。</small></dd></div>
+  <div class="row"><dt>解約・返金</dt><dd>解約したい月の前月末日までに、メールでご連絡ください。解約したい月の末日で、ご契約が終わります。<small>例：3月末で解約する場合は、2月末日までにご連絡ください。<br>お支払い済みの料金は、ご利用期間の途中で解約された場合も返金いたしません。</small></dd></div>
+  <div class="row"><dt>動作環境</dt><dd>インターネットにつながるパソコン・スマートフォンのブラウザでご利用いただけます。アプリのインストールは不要です。<small>推奨ブラウザ：Google Chrome、Safari、Microsoft Edge の最新版。<br>現在地を使った訪問記録には、端末で位置情報の利用を許可する必要があります。</small></dd></div>
+</dl>
+<p class="sign">最終更新日：2026年12月17日<br><b>発幸財グループ合同会社</b></p>
+</main>
+
+<footer class="foot">
+  <div class="content">
+    <a class="foot-logo" href="./" aria-label="旅帳（TABICHO）トップへ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="103 35 434 163" role="img" aria-label="TABICHO"><title>TABICHO</title><path d="M174.88,105.04L174.88,150.00L161.20,150.00L161.20,105.04L145.20,105.04L145.20,93.36L190.88,93.36L190.88,105.04ZM232.72,150.00L228.32,138.88L206.40,138.88L202.24,150.00L187.36,150.00L211.12,93.36L224.40,93.36L247.92,150.00ZM217.52,108.48L210.32,127.92L224.56,127.92ZM298.80,133.52Q298.80,138.16 296.96,141.32Q295.12,144.48 292.08,146.40Q289.04,148.32 285.16,149.16Q281.28,150.00 277.20,150.00L254.64,150.00L254.64,93.36L277.20,93.36Q280.48,93.36 283.92,94.04Q287.36,94.72 290.16,96.36Q292.96,98.00 294.72,100.80Q296.48,103.60 296.48,107.92Q296.48,112.64 293.92,115.72Q291.36,118.80 287.20,120.16L287.20,120.32Q289.60,120.72 291.72,121.80Q293.84,122.88 295.40,124.56Q296.96,126.24 297.88,128.48Q298.80,130.72 298.80,133.52ZM283.28,109.76Q283.28,106.88 281.08,105.56Q278.88,104.24 274.56,104.24L267.84,104.24L267.84,115.92L275.20,115.92Q279.04,115.92 281.16,114.36Q283.28,112.80 283.28,109.76ZM285.12,132.24Q285.12,128.72 282.48,127.36Q279.84,126.00 275.44,126.00L267.84,126.00L267.84,138.96L275.52,138.96Q277.12,138.96 278.84,138.68Q280.56,138.40 281.96,137.68Q283.36,136.96 284.24,135.64Q285.12,134.32 285.12,132.24Z" fill="#0E2A47"/><rect x="312" y="93.4" width="15" height="56.6" rx="2" fill="#0E2A47"/><path d="M319.5,93 C311.0,82 306.0,77 306.0,69 A13.5,13.5 0 1 1 333.0,69 C333.0,77 328.0,82 319.5,93 Z" fill="#2E9BE6"/><circle cx="319.5" cy="69" r="5" fill="#FFFFFF"/><path d="M393.68,142.16Q389.92,146.48 384.40,149.00Q378.88,151.52 371.68,151.52Q365.12,151.52 359.56,149.36Q354.00,147.20 349.92,143.24Q345.84,139.28 343.52,133.76Q341.20,128.24 341.20,121.60Q341.20,114.80 343.56,109.28Q345.92,103.76 350.08,99.88Q354.24,96.00 359.84,93.92Q365.44,91.84 371.92,91.84Q377.92,91.84 383.72,93.96Q389.52,96.08 393.12,100.16L383.84,109.44Q381.92,106.80 378.80,105.52Q375.68,104.24 372.40,104.24Q368.80,104.24 365.80,105.56Q362.80,106.88 360.64,109.20Q358.48,111.52 357.28,114.68Q356.08,117.84 356.08,121.60Q356.08,125.44 357.28,128.64Q358.48,131.84 360.60,134.12Q362.72,136.40 365.68,137.68Q368.64,138.96 372.16,138.96Q376.24,138.96 379.28,137.36Q382.32,135.76 384.16,133.20ZM437.28,150.00L437.28,126.32L415.20,126.32L415.20,150.00L401.52,150.00L401.52,93.36L415.20,93.36L415.20,114.80L437.28,114.80L437.28,93.36L450.96,93.36L450.96,150.00ZM523.68,121.44Q523.68,128.16 521.36,133.72Q519.04,139.28 514.92,143.24Q510.80,147.20 505.12,149.36Q499.44,151.52 492.80,151.52Q486.16,151.52 480.52,149.36Q474.88,147.20 470.76,143.24Q466.64,139.28 464.32,133.72Q462.00,128.16 462.00,121.44Q462.00,114.64 464.32,109.16Q466.64,103.68 470.76,99.84Q474.88,96.00 480.52,93.92Q486.16,91.84 492.80,91.84Q499.44,91.84 505.12,93.92Q510.80,96.00 514.92,99.84Q519.04,103.68 521.36,109.16Q523.68,114.64 523.68,121.44ZM509.04,121.44Q509.04,117.76 507.84,114.56Q506.64,111.36 504.52,109.08Q502.40,106.80 499.40,105.48Q496.40,104.16 492.80,104.16Q489.20,104.16 486.24,105.48Q483.28,106.80 481.12,109.08Q478.96,111.36 477.80,114.56Q476.64,117.76 476.64,121.44Q476.64,125.28 477.84,128.52Q479.04,131.76 481.16,134.08Q483.28,136.40 486.24,137.72Q489.20,139.04 492.80,139.04Q496.40,139.04 499.36,137.72Q502.32,136.40 504.48,134.08Q506.64,131.76 507.84,128.52Q509.04,125.28 509.04,121.44Z" fill="#0E2A47"/><line x1="141" y1="178" x2="499" y2="178" stroke="#2E9BE6" stroke-width="3" stroke-dasharray="10 8.316" stroke-linecap="round"/><circle cx="128" cy="178" r="5" fill="#2E9BE6"/><circle cx="512" cy="178" r="5" fill="#2E9BE6"/></svg></a>
+    <ul class="foot-nav">
+      <li><a href="./#sec-1">旅費規程について</a></li>
+      <li><a href="./#sec-2">特長</a></li>
+      <li><a href="./#sec-3">導入メリット</a></li>
+      <li><a href="./#sec-4">料金体系</a></li>
+      <li><a href="./#faq">よくある質問</a></li>
+      <li><a href="./#form">お問い合わせ</a></li>
+    </ul>
+    <ul class="foot-sub">
+      <li><a href="privacy_policy.html">プライバシーポリシー</a></li>
+      <li><a href="commerce_law.html" aria-current="page">特定商取引法に基づく表記</a></li>
+      <li><a href="https://hatsukouzaigroup.co.jp/" target="_blank" rel="noopener noreferrer">運営会社</a></li>
+    </ul>
+    <p class="copy">&copy; TABICHO</p>
+  </div>
+</footer>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.art,.dl .row').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
