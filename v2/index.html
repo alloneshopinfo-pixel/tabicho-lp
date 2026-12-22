@@ -164,6 +164,26 @@ section.block{padding:88px 0}
 .intro .flowline li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:14px}
 .intro .flowline li+li::before{content:"→";margin-right:10px;color:#bfe3fb}
 
+/* ===== サービス概要の画面と吹き出し ===== */
+.svc{position:relative;max-width:1000px;margin:40px auto 0;aspect-ratio:1000/440}
+.svc-pc{position:absolute;left:22%;top:3%;width:56%;z-index:1}
+.svc-lid{background:#1d2633;border-radius:14px 14px 4px 4px;padding:10px 10px 13px;box-shadow:0 24px 48px -18px rgba(0,0,0,.55)}
+.svc-screen{aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#fff}
+.svc-screen img{width:100%;height:100%;object-fit:cover;object-position:left 75%}
+.svc-base{height:12px;margin:0 -6%;background:linear-gradient(#e9edf2,#b8c0cb);border-radius:0 0 18px 18px/0 0 10px 10px}
+.svc-lines{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.svc-b{margin:0;position:absolute;z-index:3;width:21%;background:#fff;color:var(--blue);border-radius:999px;padding:14px 10px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.svc-b.b1{left:0;top:10%}
+.svc-b.b2{left:3%;top:58%}
+.svc-b.b3{right:0;top:10%}
+.svc-b.b4{right:3%;top:58%}
+@media (max-width:767px){
+  .svc{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .svc-pc{position:static;width:100%;grid-column:1/-1;margin-bottom:10px;padding:0 6%}
+  .svc-lines{display:none}
+  .svc-b{position:static;width:auto;font-size:14px;padding:12px 8px;border-radius:14px}
+}
+
 /* ===== 考え方（4つ） ===== */
 .ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .idea{position:relative;padding-top:36px}
@@ -348,13 +368,26 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
     <span class="eyebrow" style="color:#bfe3fb">SERVICE</span>
     <p class="big">旅帳なら、<strong>決めた規程の金額で</strong>、<br class="pc">申請から精算・帳票・仕訳までがつながります。</p>
     <p class="sub">会社の規程を一度画面で決めれば、社員は必要な項目を入れるだけ。日当や宿泊料は規程どおりに計算され、出張の書類は自動でそろい、精算が確定した出張は会計ソフト用のデータとして出力できます。</p>
-    <ol class="flowline">
-      <li>規程を作る</li>
-      <li>申請する</li>
-      <li>訪問先を記録</li>
-      <li>精算する</li>
-      <li>帳票と仕訳</li>
-    </ol>
+    <div class="svc">
+      <div class="svc-pc" role="img" aria-label="旅帳の旅費規程の画面。役職ごとの日当と宿泊上限の表（開発版の実際の画面。会社・人物・金額は架空）">
+        <div class="svc-lid"><div class="svc-screen"><img src="../images/screen_pc_policy.jpg" alt="" width="2000" height="1250" loading="lazy"></div></div>
+        <div class="svc-base"></div>
+      </div>
+      <!-- 吹き出しから画面へ伸びる線（座標は 1000×440 の枠に対する位置） -->
+      <svg class="svc-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#bfe3fb" stroke-width="1.5" fill="none">
+          <line x1="210" y1="80" x2="330" y2="150"/>
+          <line x1="240" y1="292" x2="360" y2="250"/>
+          <line x1="790" y1="80" x2="690" y2="170"/>
+          <line x1="760" y1="292" x2="650" y2="290"/>
+        </g>
+        <g fill="#bfe3fb"><circle cx="330" cy="150" r="4"/><circle cx="360" cy="250" r="4"/><circle cx="690" cy="170" r="4"/><circle cx="650" cy="290" r="4"/></g>
+      </svg>
+      <p class="svc-b b1">金額は規程<br>どおりに自動計算</p>
+      <p class="svc-b b2">申請から仕訳まで<br>ひとつで完結</p>
+      <p class="svc-b b3">位置は<br>押したときだけ</p>
+      <p class="svc-b b4">直した経緯を<br>すべて保存</p>
+    </div>
   </div>
 </section>
 
