@@ -142,10 +142,10 @@ section.block{padding:88px 0}
 @media (max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 
 /* ===== 2つの始め方 ===== */
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .track h3{margin:0 0 4px;color:var(--navy);font-size:20px}
 .track .who{margin:0 0 16px;color:var(--sub);font-size:14px}
-.track ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:t}
+.track ol{list-style:none;margin:0;padding:0;counter-reset:t}
 .track ol li{counter-increment:t;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);font-size:15px}
 .track ol li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:9px;font-weight:900;color:var(--blue-deco)}
 .track ol li b{display:block;color:var(--navy)}
@@ -486,7 +486,6 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
           <li><b>IDの受け取り</b>お試し用のIDをお渡しします。</li>
           <li><b>操作を体験</b>架空の出張で、申請から精算・帳票・集計まで試せます。</li>
         </ol>
-        <a class="btn btn-line" href="https://lin.ee/tynxQkR" target="_blank" rel="noopener">LINE で問い合わせ</a>
       </div>
       <div class="card track">
         <h3>相談して始める</h3>
@@ -498,7 +497,6 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
           <li><b>試しに1件</b>実際の出張1件で、申請から帳票の発行まで確かめます。</li>
           <li><b>運用開始</b>社員に案内して、毎月の出張を旅帳で管理します。</li>
         </ol>
-        <a class="btn btn-line" href="https://lin.ee/tynxQkR" target="_blank" rel="noopener">LINE で問い合わせ</a>
       </div>
     </div>
   </div>
