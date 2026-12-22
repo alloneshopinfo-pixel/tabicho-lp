@@ -121,10 +121,45 @@ section.block{padding:88px 0}
 .worry p{margin:0;font-size:15px}
 @media (max-width:900px){.grid3{grid-template-columns:1fr}}
 
+/* ===== 悩みの箇条書き ===== */
+.worry ul{margin:12px 0 0;padding-left:1.2em;font-size:15px}
+.worry ul li{margin-bottom:4px}
+.lead-box{max-width:760px;margin:0 auto 40px;text-align:center;font-weight:700;color:var(--navy)}
+
+/* ===== 導入前後（4つの数字） ===== */
+.ba-head{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 36px}
+.ba-head span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-weight:700;color:var(--sub)}
+.ba-head b{background:var(--navy);color:#fff;border-radius:999px;padding:8px 20px}
+.ba-head i{font-style:normal;color:var(--blue-deco);font-weight:900;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{text-align:center}
+.stat .v{display:block;font-size:34px;font-weight:900;color:var(--navy);line-height:1.2}
+.stat .v small{font-size:16px;margin-left:2px}
+.stat .k{display:block;margin-top:8px;font-weight:700;color:var(--blue)}
+.stat p{margin:8px 0 0;font-size:14px;color:var(--sub)}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+
+/* ===== 2つの始め方 ===== */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.track h3{margin:0 0 4px;color:var(--navy);font-size:20px}
+.track .who{margin:0 0 16px;color:var(--sub);font-size:14px}
+.track ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:t}
+.track ol li{counter-increment:t;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);font-size:15px}
+.track ol li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:9px;font-weight:900;color:var(--blue-deco)}
+.track ol li b{display:block;color:var(--navy)}
+@media (max-width:767px){.tracks{grid-template-columns:1fr}}
+
+/* ===== 途中のお誘い ===== */
+.mid-cta{background:var(--bg2);padding:56px 0;text-align:center}
+.mid-cta h2{margin:0 0 8px;color:var(--navy);font-size:clamp(20px,2.6vw,28px)}
+.mid-cta p{margin:0 0 24px}
+.mid-cta .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
 /* ===== 概要（紺の帯） ===== */
 .intro{background:var(--navy);color:#fff;padding:72px 0;text-align:center}
 .intro p.big{font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.7;margin:0}
 .intro p.big strong{color:#bfe3fb}
+.intro p.sub{max-width:760px;margin:20px auto 0;color:#dbe7f3}
 .intro .flowline{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 0;padding:0;list-style:none}
 .intro .flowline li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:14px}
 .intro .flowline li+li::before{content:"→";margin-right:10px;color:#bfe3fb}
@@ -139,11 +174,11 @@ section.block{padding:88px 0}
 @media (max-width:767px){.ideas{grid-template-columns:1fr}}
 
 /* ===== 機能 ===== */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .feat h3{font-size:17px;color:var(--navy);margin:0 0 8px}
 .feat h3 span{color:var(--blue-deco);margin-right:8px;font-weight:900}
 .feat p{margin:0;font-size:15px}
-@media (max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+
 @media (max-width:600px){.feats{grid-template-columns:1fr}}
 
 /* ===== 流れ ===== */
@@ -192,9 +227,10 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
     <a class="logo" href="#top">旅帳<small>TABICHO</small></a>
     <nav aria-label="ページ内の案内">
       <a href="#about">旅費規程とは</a>
-      <a href="#ideas">旅帳の考え方</a>
+      <a href="#worry">課題</a>
       <a href="#features">機能</a>
       <a href="#faq">よくある質問</a>
+      <a href="#contact">お問い合わせ</a>
       <a class="btn btn-main" href="../#form">無料で試してみる</a>
     </nav>
   </div>
@@ -266,36 +302,53 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
   </div>
 </section>
 
-<!-- ===== よくある悩み ===== -->
+<!-- ===== よくある悩み（課題） ===== -->
 <section class="block bg-soft" id="worry">
   <div class="wrap">
     <span class="eyebrow">PROBLEM</span>
-    <h2 class="ttl">出張のお金まわりで、<br class="sp">こんなことはありませんか？</h2>
-    <p class="desc">規程・計算・書類・記録。どれも「後でやろう」になりやすく、月末にまとめて負担になります。</p>
+    <h2 class="ttl">出張の旅費、<br class="sp">ルールどおりに回っていますか？</h2>
+    <p class="lead-box">「規程はあるけれど古いまま」「計算する人で金額が変わる」「書類づくりが月末に集中する」。<br class="pc">出張のお金まわりは、気づかないうちに手間と不安がたまりやすい仕事です。</p>
     <div class="grid3">
       <div class="card worry">
         <div class="ic" aria-hidden="true">1</div>
-        <h3>規程がない、<br>または作ったまま</h3>
-        <p>何を決めればよいかわからない。昔作った規程の金額を、見直せていない。</p>
+        <h3>規程が整っていない</h3>
+        <ul>
+          <li>旅費規程がない、または作ったまま</li>
+          <li>何を決めればよいかわからない</li>
+          <li>金額をいつ見直したか覚えていない</li>
+          <li>改定前の金額がどれか追えない</li>
+        </ul>
       </div>
       <div class="card worry">
         <div class="ic" aria-hidden="true">2</div>
-        <h3>計算と書類づくりが<br>手作業のまま</h3>
-        <p>金額表を見ながら日当を計算し、申請書や報告書をExcelで作り、会計ソフトに打ち直している。</p>
+        <h3>計算が人によってぶれる</h3>
+        <ul>
+          <li>役職・日帰りか宿泊か・地域で金額が変わる</li>
+          <li>金額表を見ながら手で計算している</li>
+          <li>確認する人によって判断が違う</li>
+          <li>特定の担当者しかわからない</li>
+        </ul>
       </div>
       <div class="card worry">
         <div class="ic" aria-hidden="true">3</div>
-        <h3>出張の記録は残したい。<br>でも、ずっと追跡はしたくない</h3>
-        <p>訪問の記録は必要。けれど、社員の移動を一日中記録し続けることには抵抗がある。</p>
+        <h3>書類と記録が手作業</h3>
+        <ul>
+          <li>申請書や報告書を毎回Excelで作る</li>
+          <li>会計ソフトに手で打ち直している</li>
+          <li>直した経緯が残らない</li>
+          <li>記録は残したいが、移動をずっと追跡したくはない</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 旅帳とは ===== -->
-<section class="intro">
+<!-- ===== サービス概要 ===== -->
+<section class="intro" id="service">
   <div class="wrap">
-    <p class="big">旅帳は、<strong>旅費規程づくりから、出張の申請・精算・帳票・仕訳まで</strong>を<br class="pc">ひとつで行う、出張旅費の管理サービスです。</p>
+    <span class="eyebrow" style="color:#bfe3fb">SERVICE</span>
+    <p class="big">旅帳なら、<strong>決めた規程の金額で</strong>、<br class="pc">申請から精算・帳票・仕訳までがつながります。</p>
+    <p class="sub">会社の規程を一度画面で決めれば、社員は必要な項目を入れるだけ。日当や宿泊料は規程どおりに計算され、出張の書類は自動でそろい、精算が確定した出張は会計ソフト用のデータとして出力できます。</p>
     <ol class="flowline">
       <li>規程を作る</li>
       <li>申請する</li>
@@ -306,11 +359,26 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
   </div>
 </section>
 
-<!-- ===== 旅帳の考え方（4つ） ===== -->
-<section class="block" id="ideas">
+<!-- ===== 導入前後の変化 ===== -->
+<section class="block" id="change">
   <div class="wrap">
-    <span class="eyebrow">OUR APPROACH</span>
-    <h2 class="ttl">旅帳が大切にしている、<br class="sp">4つの考え方</h2>
+    <span class="eyebrow">BEFORE / AFTER</span>
+    <h2 class="ttl">導入すると、こう変わります</h2>
+    <div class="ba-head"><span>手計算・Excel・打ち直し</span><i aria-hidden="true">→</i><b>規程どおり・自動作成・記録が残る</b></div>
+    <div class="stats">
+      <div class="card stat"><span class="v">27<small>条</small></span><span class="k">規程の下書き</span><p>会社情報を入れると、規程と決定書の下書きができます。</p></div>
+      <div class="card stat"><span class="v">4<small>種類</small></span><span class="k">帳票を自動発行</span><p>申請書・命令書・明細書・報告書がそろいます。</p></div>
+      <div class="card stat"><span class="v">1<small>回だけ</small></span><span class="k">位置を使うのは</span><p>記録のボタンを押したときだけ。手入力もできます。</p></div>
+      <div class="card stat"><span class="v">版<small>ごと</small></span><span class="k">規程を保存</span><p>改定しても、過去の出張は当時の金額のまま残ります。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4つの特長 ===== -->
+<section class="block bg-soft" id="ideas">
+  <div class="wrap">
+    <span class="eyebrow">WHY TABICHO</span>
+    <h2 class="ttl">旅帳の4つの特長</h2>
     <p class="desc">記録は必要な分だけ。金額は規程どおりに。書類は自動で。直した経緯は残す。</p>
     <div class="ideas">
       <div class="card idea">
@@ -321,15 +389,15 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
       </div>
       <div class="card idea">
         <span class="num" aria-hidden="true">02</span>
-        <h3>規程を作って、画面で制定</h3>
-        <p>会社情報を登録すると、27条の旅費規程と決定書の下書きができます。役職ごとの金額を決め、条文も自社に合わせて直せます。改定しても、過去の出張は当時の金額のまま残ります。</p>
-        <span class="tag">規程がない会社から使えます</span>
+        <h3>申請から仕訳まで、ひとつで</h3>
+        <p>出張前の申請、訪問先の記録、精算、帳票の発行、会計ソフト用の仕訳CSV（弥生会計形式）の出力まで、同じ画面で進められます。</p>
+        <span class="tag">出張前の申請から対応</span>
       </div>
       <div class="card idea">
         <span class="num" aria-hidden="true">03</span>
-        <h3>出張の書類が、自動でそろう</h3>
-        <p>出張申請書・出張命令書・旅費明細書・出張報告書の4種類を自動で発行。精算が確定した出張は、会計ソフト用の仕訳CSV（弥生会計形式）で出力できます。</p>
-        <span class="tag">出張前の申請から対応</span>
+        <h3>規程を作って、画面で制定</h3>
+        <p>27条の旅費規程と決定書の下書きを用意。役職ごとの金額を決め、条文も自社に合わせて直せます。制定した規程は版ごとに保存され、出張は出発日の規程で計算されます。</p>
+        <span class="tag">規程がない会社から使えます</span>
       </div>
       <div class="card idea">
         <span class="num" aria-hidden="true">04</span>
@@ -341,81 +409,110 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wra
   </div>
 </section>
 
-<!-- ===== 機能 ===== -->
-<section class="block bg-soft" id="features">
+<!-- ===== 主な機能 ===== -->
+<section class="block" id="features">
   <div class="wrap">
     <span class="eyebrow">FEATURES</span>
-    <h2 class="ttl">主な機能</h2>
-    <p class="desc">社員は迷わず入力でき、経理は書類と仕訳がそろい、社長は規程を自分で整えられます。</p>
+    <h2 class="ttl">旅帳の主な機能</h2>
+    <p class="desc">規程の設定から、申請・記録・精算・出力まで。毎月の出張の管理に必要な機能をそろえています。</p>
     <div class="feats">
       <div class="card feat"><h3><span>01</span>入力するだけで申請</h3><p>必須の項目を入れれば申請できます。前回の出張をもとに作ることもできます。</p></div>
-      <div class="card feat"><h3><span>02</span>金額は規程どおりに自動計算</h3><p>日当・宿泊料を、役職と出発日に施行されていた規程の金額で計算します。</p></div>
+      <div class="card feat"><h3><span>02</span>日当・宿泊料を自動計算</h3><p>役職と、出発日に施行されていた規程の金額で計算。宿泊料の上限は大都市部とその他の地域で分けて設定できます。</p></div>
       <div class="card feat"><h3><span>03</span>スマホで訪問先を記録</h3><p>地図と時系列の一覧で訪問の順番を確かめ、そのまま出張報告書に取り込めます。</p></div>
-      <div class="card feat"><h3><span>04</span>海外出張・車両にも対応</h3><p>海外3地域の日当と宿泊の上限、支度料、車両の1kmあたりの単価を設定できます。</p></div>
-      <div class="card feat"><h3><span>05</span>毎月の集計</h3><p>年度の出張件数と、精算済み・未精算の金額を、月別のグラフと表で確認できます。</p></div>
-      <div class="card feat"><h3><span>06</span>精算忘れのお知らせ</h3><p>精算していない出張は、7日を過ぎるとお知らせします。</p></div>
+      <div class="card feat"><h3><span>04</span>帳票の発行と仕訳CSV</h3><p>4種類の帳票を自動で発行。精算が確定した出張は、弥生会計形式の仕訳CSVで出力できます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 途中のお誘い ===== -->
+<section class="mid-cta">
+  <div class="wrap">
+    <h2>まずは、お試し画面で触ってみてください</h2>
+    <p>架空の出張が入ったお試し用の会社で、申請から精算・帳票・集計まで確かめられます。</p>
+    <div class="btns">
+      <a class="btn btn-main" href="../#form">無料で試してみる</a>
+      <a class="btn btn-sub" href="#contact">導入について相談する</a>
     </div>
   </div>
 </section>
 
 <!-- ===== 始めるまでの流れ ===== -->
-<section class="block" id="flow">
+<section class="block bg-soft" id="flow">
   <div class="wrap">
     <span class="eyebrow">HOW TO START</span>
-    <h2 class="ttl">始めるまでの流れ</h2>
-    <p class="desc">まずは実際の出張1件で、申請から精算までを試してから始められます。</p>
-    <ol class="steps">
-      <li><h3>ご相談</h3><p>出張の頻度と、今の旅費の支払い方を伺います。</p></li>
-      <li><h3>会社の登録</h3><p>会社情報と役職を登録します。</p></li>
-      <li><h3>規程の制定</h3><p>下書きの金額を自社に合わせて決め、画面で制定します。</p></li>
-      <li><h3>試しに1件</h3><p>実際の出張1件で、申請から帳票の発行まで確かめます。</p></li>
-    </ol>
+    <h2 class="ttl">ご利用開始までの流れ</h2>
+    <p class="desc">まず触ってみるか、相談しながら始めるかを選べます。</p>
+    <div class="tracks">
+      <div class="card track">
+        <h3>お試しから始める</h3>
+        <p class="who">まず画面を触ってみたい方に</p>
+        <ol>
+          <li><b>お申し込み</b>お問い合わせ欄から「無料お試し」を選んで送ります。</li>
+          <li><b>IDの受け取り</b>お試し用のIDをお渡しします。</li>
+          <li><b>操作を体験</b>架空の出張で、申請から精算・帳票・集計まで試せます。</li>
+        </ol>
+        <a class="btn btn-main" href="../#form">無料で試してみる</a>
+      </div>
+      <div class="card track">
+        <h3>相談して始める</h3>
+        <p class="who">規程づくりから相談したい方に</p>
+        <ol>
+          <li><b>ご相談</b>出張の頻度と、今の旅費の支払い方を伺います。</li>
+          <li><b>会社の登録</b>会社情報と役職を登録します。</li>
+          <li><b>規程の制定</b>下書きの金額を自社に合わせて決め、画面で制定します。</li>
+          <li><b>試しに1件</b>実際の出張1件で、申請から帳票の発行まで確かめます。</li>
+          <li><b>運用開始</b>社員に案内して、毎月の出張を旅帳で管理します。</li>
+        </ol>
+        <a class="btn btn-sub" href="../#form">導入について相談する</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ===== よくある質問 ===== -->
-<section class="block bg-soft" id="faq">
+<section class="block" id="faq">
   <div class="wrap">
     <span class="eyebrow">FAQ</span>
     <h2 class="ttl">よくある質問</h2>
     <div class="faq">
       <details>
+        <summary>すでに旅費規程がある会社でも使えますか？</summary>
+        <div class="a"><p>はい。役職3区分ごとに、日当・宿泊料の上限・車両の単価などを設定できます。条文は本文を編集して、今の規程に合わせられます。</p></div>
+      </details>
+      <details>
+        <summary>役職や地域によって、日当・宿泊料を分けられますか？</summary>
+        <div class="a"><p>はい。日当は近距離・日帰り・宿泊の3区分を役職ごとに設定できます。宿泊料の上限は、大都市部とその他の地域で分けて設定できます。海外は3地域ごとに日当と宿泊の上限を設定できます。</p></div>
+      </details>
+      <details>
+        <summary>交通費も自動で計算されますか？</summary>
+        <div class="a"><p>交通費は金額を入力する形です。区間ごとの明細を入れると、その合計を使います。入力した交通費は、日当・宿泊料と合わせて明細書にまとめられます。</p></div>
+      </details>
+      <details>
         <summary>社員の位置情報は、ずっと記録されますか？</summary>
         <div class="a"><p>いいえ。出発・訪問先・帰着を登録するボタンを押したときに、1回だけ使います。位置を使わず、手で入力して記録することもできます。</p></div>
       </details>
       <details>
-        <summary>旅費規程がない会社でも使えますか？</summary>
-        <div class="a"><p>はい。会社情報を登録すると、27条の規程と決定書の下書きができます。金額を自社に合わせて決め、画面で制定できます。</p></div>
+        <summary>税務調査に対応できますか？</summary>
+        <div class="a"><p>規程の版、申請・精算の記録、帳票の原本をすぐに出せます。ただし、調査で認められることを保証するものではありません。日当の税務上の扱いは、出張の実態や規程の内容によって異なります。個別の判断は顧問税理士にご確認ください。</p></div>
       </details>
       <details>
-        <summary>今ある規程の内容に合わせられますか？</summary>
-        <div class="a"><p>役職3区分ごとに、日当・宿泊料の上限・車両の単価などを設定できます。条文は本文を編集して合わせられます。</p></div>
+        <summary>パソコンが苦手な社員でも使えますか？</summary>
+        <div class="a"><p>必須の項目を入れれば申請でき、金額は自動で表示されます。スマホのホーム画面に追加すると、アプリのように使えます。アプリストアからのインストールは不要です。</p></div>
       </details>
       <details>
         <summary>会計ソフトと連携できますか？</summary>
         <div class="a"><p>精算が確定した出張を、弥生会計形式の仕訳CSVで出力できます。ほかの会計ソフトでの読み込み方は、お問い合わせください。</p></div>
       </details>
-      <details>
-        <summary>スマホで使えますか？</summary>
-        <div class="a"><p>はい。ホーム画面に追加すると、アプリのように使えます。アプリストアからのインストールは不要です。</p></div>
-      </details>
-      <details>
-        <summary>出張日当は、必ず非課税になりますか？</summary>
-        <div class="a"><p>必ずではありません。その出張に通常必要な範囲であれば所得税はかからないとされていますが、規程があるだけで非課税になるわけではありません。出張の実態と、役職などに応じた公平な支給が前提です。個別の判断は顧問税理士にご確認ください。</p></div>
-      </details>
-      <details>
-        <summary>税務調査に対応できますか？</summary>
-        <div class="a"><p>規程の版、申請・精算の記録、帳票の原本をすぐに出せます。ただし、調査で認められることを保証するものではありません。</p></div>
-      </details>
     </div>
   </div>
 </section>
 
-<!-- ===== 最後のお誘い ===== -->
-<section class="cta">
+<!-- ===== お問い合わせ ===== -->
+<section class="cta" id="contact">
   <div class="wrap">
-    <h2>まずは、架空の出張が入った<br class="sp">お試し画面で。</h2>
-    <p>申請・精算・帳票・集計まで、ひととおりの操作を確かめられます。</p>
+    <span class="eyebrow" style="color:#bfe3fb">CONTACT</span>
+    <h2>出張旅費の管理を、<br class="sp">規程どおりに整えませんか。</h2>
+    <p>無料お試しのお申し込みや、導入のご相談は、お問い合わせ欄からどうぞ。</p>
     <div class="btns">
       <a class="btn btn-main" href="../#form">無料で試してみる</a>
       <a class="btn btn-sub" href="../#form">導入について相談する</a>
